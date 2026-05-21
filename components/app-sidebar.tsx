@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
+import { NavMain } from "@/components/nav-main";
+import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
   SidebarContent,
@@ -12,44 +12,43 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
+} from "@/components/ui/sidebar";
 import {
   ChartBarIcon,
-  CommandIcon,
   FolderIcon,
   LayoutDashboardIcon,
   ListIcon,
   UsersIcon,
-} from 'lucide-react';
-import Link from 'next/link';
+} from "lucide-react";
+import Link from "next/link";
 
-import { useAppSelector } from '@/hooks/useAppDispatch';
+import { useAppSelector } from "@/hooks/useAppDispatch";
 
 const navData = {
   navMain: [
     {
-      title: 'Dashboard',
-      url: '/',
+      title: "Dashboard",
+      url: "/",
       icon: <LayoutDashboardIcon />,
     },
     {
-      title: 'Investors',
-      url: '/investors',
+      title: "Investors",
+      url: "/investors",
       icon: <ListIcon />,
     },
     {
-      title: 'Companies',
-      url: '/companies',
+      title: "Companies",
+      url: "/companies",
       icon: <ChartBarIcon />,
     },
     {
-      title: 'Transactions',
-      url: '/transactions',
+      title: "Transactions",
+      url: "/transactions",
       icon: <UsersIcon />,
     },
     {
-      title: 'Projects',
-      url: '/projects',
+      title: "Projects",
+      url: "/projects",
       icon: <FolderIcon />,
     },
   ],
@@ -59,23 +58,28 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const user = useAppSelector((state) => state.auth.user);
 
   const sidebarUser = {
-    name: user?.fullName || user?.username || 'Admin',
-    email: user?.email || '',
-    avatar: '',
+    name: user?.fullName || user?.username || "Admin",
+    email: user?.email || "",
+    avatar: "",
   };
 
   return (
-    <Sidebar collapsible='offcanvas' {...props}>
+    <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className='data-[slot=sidebar-menu-button]:p-1.5!'
+              className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <Link href='/'>
-                <CommandIcon className='size-5!' />
-                <span className='text-base font-semibold'>Aungsha</span>
+              <Link href="/">
+                <div className="h-8 w-[120px] overflow-hidden">
+                  <img
+                    src="/aungsha_logo.jpeg"
+                    alt="Aungsha logo"
+                    className="h-full w-full object-contain object-left"
+                  />
+                </div>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
