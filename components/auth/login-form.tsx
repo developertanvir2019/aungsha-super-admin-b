@@ -72,7 +72,6 @@ export function LoginForm({
                 <img
                   src="/aungsha_logo.jpeg"
                   alt="Aungsha logo"
-                  jklsjfoie
                   width={180}
                   height={66}
                   className="h-12 w-auto object-contain"

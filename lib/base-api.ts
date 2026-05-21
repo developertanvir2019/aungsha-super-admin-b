@@ -49,14 +49,16 @@ export const baseQueryWithReauth: BaseQueryFn<
   }
 
   if (!refreshPromise) {
-    refreshPromise = rawBaseQuery(
-      {
-        url: '/auth/refresh',
-        method: 'POST',
-        body: { refreshToken },
-      },
-      api,
-      extraOptions,
+    refreshPromise = Promise.resolve(
+      rawBaseQuery(
+        {
+          url: '/auth/refresh',
+          method: 'POST',
+          body: { refreshToken },
+        },
+        api,
+        extraOptions,
+      ),
     ).finally(() => {
       refreshPromise = null;
     });
