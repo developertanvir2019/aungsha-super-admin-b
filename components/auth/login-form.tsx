@@ -22,11 +22,36 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
     e.preventDefault();
     setError(null);
 
+    const request = login({ username, password });
+    const timeout = setTimeout(() => {
+      request.abort();
+    }, 15000);
+
     try {
-      await login({ username, password }).unwrap();
-      router.replace('/dashboard');
-    } catch (err: any) {
-      setError(err?.data?.message ?? 'Login failed. Please check your credentials.');
+      await request.unwrap();
+      router.replace('/');
+    } catch (err: unknown) {
+      const message =
+        typeof err === 'object' &&
+        err !== null &&
+        'data' in err &&
+        typeof (err as { data?: { message?: unknown } }).data?.message === 'string'
+          ? (err as { data: { message: string } }).data.message
+          : 'Login request timed out or failed. Please check backend and try again.';
+
+      if (
+        typeof err === 'object' &&
+        err !== null &&
+        'name' in err &&
+        (err as { name?: string }).name === 'AbortError'
+      ) {
+        setError('Login request timed out after 15 seconds. Please try again.');
+        return;
+      }
+
+      setError(message);
+    } finally {
+      clearTimeout(timeout);
     }
   };
 

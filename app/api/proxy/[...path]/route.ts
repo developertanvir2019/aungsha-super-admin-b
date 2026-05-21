@@ -15,6 +15,8 @@ export async function ariaHandler(
   headers.delete('referer');
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     const body = ['GET', 'HEAD'].includes(request.method)
       ? undefined
       : await request.text();
@@ -24,7 +26,8 @@ export async function ariaHandler(
       headers: headers,
       body: body,
       cache: 'no-store',
-    });
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
 
     const data = await response.json();
 

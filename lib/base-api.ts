@@ -12,8 +12,14 @@ import {
   updateAccessToken,
 } from '@/lib/api-client';
 
+const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL ?? '').replace(/\/+$/, '');
+const apiVersion = (process.env.NEXT_PUBLIC_API_VERSION ?? '').replace(/^\/+/, '');
+const isProxyBase = apiBaseUrl.startsWith('/api/proxy');
+const resolvedBaseUrl = isProxyBase ? apiBaseUrl : `${apiBaseUrl}/${apiVersion}`;
+
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: `${process.env.NEXT_PUBLIC_API_BASE_URL}/${process.env.NEXT_PUBLIC_API_VERSION}`,
+  baseUrl: resolvedBaseUrl,
+  timeout: 15000,
   prepareHeaders: (headers) => {
     const token = getAccessToken();
     if (token) {
