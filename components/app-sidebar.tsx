@@ -23,12 +23,9 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
-const data = {
-  user: {
-    name: 'Aungsha',
-    email: 'aungsha@example.com',
-    avatar: '/avatars/aungsha.jpg',
-  },
+import { useAppSelector } from '@/hooks/useAppDispatch';
+
+const navData = {
   navMain: [
     {
       title: 'Dashboard',
@@ -59,6 +56,14 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const user = useAppSelector((state) => state.auth.user);
+
+  const sidebarUser = {
+    name: user?.fullName || user?.username || 'Admin',
+    email: user?.email || '',
+    avatar: '',
+  };
+
   return (
     <Sidebar collapsible='offcanvas' {...props}>
       <SidebarHeader>
@@ -77,10 +82,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={navData.navMain} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={sidebarUser} />
       </SidebarFooter>
     </Sidebar>
   );
