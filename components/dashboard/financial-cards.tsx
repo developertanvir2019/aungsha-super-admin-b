@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TrendingUp, TrendingDown, DollarSign, Wallet, PieChart } from 'lucide-react';
 import { useGetFinancialSummaryQuery } from '@/features/dashboard/dashboard-api';
-import { formatCurrency } from '@/lib/utils';
+import { getAccessToken } from '@/lib/api-client';
 
 interface CardMetric {
   title: string;
@@ -24,7 +24,10 @@ interface CardMetric {
  * - Active Projects (placeholder/demo)
  */
 export function FinancialCards() {
-  const { data, isLoading, error } = useGetFinancialSummaryQuery();
+  const hasToken = typeof window !== 'undefined' && Boolean(getAccessToken());
+  const { data, isLoading, error } = useGetFinancialSummaryQuery(undefined, {
+    skip: !hasToken,
+  });
 
   const cards: CardMetric[] = [
     {
